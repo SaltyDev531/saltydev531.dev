@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Contact SaltyDev531 about the Chat-Bot or other projects."
+    />
+    <meta name="theme-color" content="#0b0b0f" />
+    <link href="/src/style.css" rel="stylesheet" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/images/apple-touch-icon.png"
+    />
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+    <title>Contact · SaltyDev531</title>
+  </head>
+  <body class="bg-slate-950 text-slate-400 min-h-screen">
+    <header
+      class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur border-b border-slate-800"
+    >
+      <div
+        class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between text-slate-300"
+      >
+        <a href="/"
+          ><img src="/images/favicon.ico" alt="SaltyDev531" class="size-8"
+        /></a>
+        <nav>
+          <ul class="flex gap-6">
+            <li><a href="/#projects">Projects</a></li>
+            <li><a href="/bot/">Chat-Bot</a></li>
+            <li>
+              <a href="/contact/" aria-current="page" class="text-teal-300"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="max-w-6xl mx-auto px-6">
+      <section class="min-h-dvh flex flex-col justify-center">
+        <p
+          class="text-sm font-semibold uppercase tracking-widest text-teal-500"
+        >
+          Contact
+        </p>
+        <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-200">
+          Get in touch
+        </h1>
+        <p class="mt-4 max-w-xl text-slate-400">
+          Questions about the Chat-Bot or want to work together? Send a message.
+        </p>
+
+        <form
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          class="mt-8 flex max-w-xl flex-col gap-4"
+        >
+          <input
+            type="hidden"
+            name="access_key"
+            value="d4e95fe6-74e2-4638-bb23-2243e92dae8a"
+          />
+          <input
+            type="hidden"
+            name="subject"
+            value="New message from saltydev531.dev"
+          />
+          <input
+            type="hidden"
+            name="redirect"
+            value="https://saltydev531.dev/contact/thanks/"
+          />
+          <input
+            type="checkbox"
+            name="botcheck"
+            style="display: none"
+            tabindex="-1"
+            autocomplete="off"
+          />
+
+          <label class="text-sm text-slate-300"
+            >Name
+            <input
+              name="name"
+              required
+              class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-slate-200"
+            />
+          </label>
+          <label class="text-sm text-slate-300"
+            >Email
+            <input
+              type="email"
+              name="email"
+              required
+              class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-slate-200"
+            />
+          </label>
+          <label class="text-sm text-slate-300"
+            >Message
+            <textarea
+              name="message"
+              rows="6"
+              required
+              class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-slate-200"
+            ></textarea>
+          </label>
+          <button
+            type="submit"
+            class="self-start rounded-full border border-teal-500/50 bg-teal-500/10 px-4 py-2 text-sm font-medium text-teal-300 transition-colors hover:bg-teal-500 hover:text-slate-900"
+          >
+            Send message
+          </button>
+        </form>
+      </section>
+    </main>
+    <footer
+      class="border-t border-slate-800 px-6 py-8 text-center text-sm text-slate-500"
+    >
+      <nav class="mb-3 flex justify-center gap-6">
+        <a
+          href="https://github.com/SaltyDev531"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-teal-300"
+          >GitHub<span class="sr-only"> (opens in a new tab)</span></a
+        >
+        <a
+          href="mailto:contact@saltydev531.dev"
+          class="transition-colors hover:text-teal-300"
+          >Email</a
+        >
+      </nav>
+      <p>
+        &copy; <span id="year">2026</span> SaltyDev531. All rights reserved.
+      </p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

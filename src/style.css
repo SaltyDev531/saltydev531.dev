@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+a[aria-current="page"],
+a[aria-current="location"] {
+    color: var(--color-teal-300);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
