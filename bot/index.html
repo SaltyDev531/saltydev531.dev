@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SaltyDev531's Chat-Bot project a chat bot to help moderate your streams."
+    />
+    <meta name="theme-color" content="#0b0b0f" />
+    <link href="../src/style.css" rel="stylesheet" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../images/apple-touch-icon.png"
+    />
+    <link rel="icon" type="image/png" href="../images/favicon.ico" />
+    <link rel="manifest" href="../site.webmanifest" />
+    <title>SaltyDev531</title>
+  </head>
+  <body class="bg-slate-950 text-slate-400 min-h-screen">
+    <header
+      class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur border-b border-slate-800"
+    >
+      <div
+        class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between text-slate-300"
+      >
+        <a href="/"
+          ><img src="../images/favicon.ico" alt="SaltyDev531" class="size-8"
+        /></a>
+        <nav>
+          <ul class="flex gap-6">
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#screenshots">Screenshots</a></li>
+            <li>
+              <a
+                href="/bot/demo/index.html"
+                class="font-bold text-teal-300 animate-pulse"
+                >Live Demo</a
+              >
+            </li>
+            <li><a href="mailto:contact@saltydev531.dev">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6">
+      <section id="hero" class="min-h-dvh flex flex-col justify-center">
+        <h1
+          class="text-6xl md:text-8xl font-extrabold tracking-tight text-slate-200"
+        >
+          Chat<span class="text-teal-500">Bot</span>
+        </h1>
+        <p class="mt-2 text-3xl font-bold tracking-tight">
+          Tired of juggling multiple nightbot instances?
+        </p>
+      </section>
+      <section id="about" class="min-h-dvh flex flex-col justify-center">
+        <p
+          class="text-sm font-semibold uppercase tracking-widest text-teal-500"
+        >
+          About
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight">
+          A self-hosted chat bot for saved commands, aliases, link permits,
+          stream recaps, and optional Regular link permissions
+        </h2>
+        <p class="mt-6 max-w-2xl text-xl leading-relaxed text-slate-300">
+          I created this bot as a passion project for a friend of mine and
+          enjoyed it some much I decided to share it with the world. Not only
+          can it connect to twitch it can also connect to youtube and send live
+          alerts to a channel in your Discord server. It is all built with one
+          database in the backend so there is no need to keep multiple instances
+          of a Nightbot account updated with current commands. Want to try it
+          before setting up for yourself? Check out the
+          <a
+            href="/bot/demo/index.html"
+            class="text-teal-300 transition-colors hover:bg-teal-500"
+            >live demo</a
+          >.
+        </p>
+      </section>
+      <section id="features" class="min-h-dvh flex flex-col justify-center">
+        <p
+          class="text-sm font-semibold uppercase tracking-widest text-teal-500"
+        >
+          Features
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight">
+          This chat-bot has numerous features and more coming
+        </h2>
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <article
+            class="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-6"
+          >
+            <h3 class="text-xl font-semibold text-slate-200">
+              Smart Moderation
+            </h3>
+            <p class="text-slate-400 leading-relaxed">
+              Escalating timeouts for unpermitted links, temporary permits, and
+              earned Regular status.
+            </p>
+          </article>
+          <article
+            class="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-6"
+          >
+            <h3 class="text-xl font-semibold text-slate-200">
+              Commands everywhere
+            </h3>
+            <p class="text-slate-400 leading-relaxed">
+              One command set across Twitch and YouTube chat, managed from chat
+              or the dashboard.
+            </p>
+          </article>
+          <article
+            class="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-6"
+          >
+            <h3 class="text-xl font-semibold text-slate-200">Live dashboard</h3>
+            <p class="text-slate-400 leading-relaxed">
+              Stream status, command stats, mod actions, regulars and bookmarks.
+              Works on a phone aswell.
+            </p>
+          </article>
+          <article
+            class="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-6"
+          >
+            <h3 class="text-xl font-semibold text-slate-200">
+              Stream bookmarks
+            </h3>
+            <p class="text-slate-400 leading-relaxed">
+              <code
+                class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-sm before:content-none after:content-none"
+                >!bookmark</code
+              >
+              saves notes with timestamps and links to the VOD moment.
+            </p>
+          </article>
+          <article
+            class="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-6"
+          >
+            <h3 class="text-xl font-semibold text-slate-200">
+              Discord go-live posts
+            </h3>
+            <p class="text-slate-400 leading-relaxed">
+              Automatic announcements with links for both platforms.
+            </p>
+          </article>
+          <article
+            class="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-6"
+          >
+            <h3 class="text-xl font-semibold text-slate-200">
+              Self-hosted and open source
+            </h3>
+            <p class="text-slate-400 leading-relaxed">
+              Your own database, your own accounts, and it runs on a Raspberry
+              Pi.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="screenshots" class="py-24">
+        <p
+          class="text-sm font-semibold uppercase tracking-widest text-teal-500"
+        >
+          Screenshots
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight">See it in action</h2>
+
+        <figure
+          class="mt-10 overflow-hidden rounded-xl border border-slate-800 bg-slate-900 shadow-2xl"
+        >
+          <div
+            class="flex items-center gap-1.5 border-b border-slate-800 px-4 py-3"
+          >
+            <span class="size-3 rounded-full bg-slate-700"></span>
+            <span class="size-3 rounded-full bg-slate-700"></span>
+            <span class="size-3 rounded-full bg-slate-700"></span>
+          </div>
+          <img
+            src="../images/dashboard/dashboard.png"
+            alt="Main dashboard showing stream status, uptime, command uses and top commands"
+            width="1600"
+            height="900"
+            loading="lazy"
+            class="w-full"
+          />
+        </figure>
+
+        <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <figure class="flex flex-col gap-3">
+            <a
+              href="../images/dashboard/mod-actions.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="../images/dashboard/mod-actions.png"
+                alt="Mod actions window listing removed links and word-rule actions"
+                width="1200"
+                height="800"
+                loading="lazy"
+                class="aspect-3/2 w-full rounded-lg border border-slate-800 object-cover object-top transition-colors hover:border-slate-600"
+              />
+            </a>
+            <figcaption class="text-sm text-slate-400">
+              <span class="font-medium text-slate-200">Mod actions.</span>
+              Every link and word-rule action in the current stream.
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col gap-3">
+            <a
+              href="../images/dashboard/bookmarks.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="../images/dashboard/bookmarks.png"
+                alt="Bookmarks window grouped by stream with VOD links"
+                width="1200"
+                height="800"
+                loading="lazy"
+                class="aspect-3/2 w-full rounded-lg border border-slate-800 object-cover object-top transition-colors hover:border-slate-600"
+              />
+            </a>
+            <figcaption class="text-sm text-slate-400">
+              <span class="font-medium text-slate-200">Bookmarks.</span>
+              Notes and stream times, with VOD open and download buttons.
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col gap-3">
+            <a
+              href="../images/dashboard/command-stats.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="../images/dashboard/command-stats.png"
+                alt="Command usage bars split by Twitch and YouTube"
+                width="1200"
+                height="800"
+                loading="lazy"
+                class="aspect-3/2 w-full rounded-lg border border-slate-800 object-cover object-top transition-colors hover:border-slate-600"
+              />
+            </a>
+            <figcaption class="text-sm text-slate-400">
+              <span class="font-medium text-slate-200">Command stats.</span>
+              Uses per command, split by Twitch and YouTube.
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col gap-3">
+            <a
+              href="../images/dashboard/regulars.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="../images/dashboard/regulars.png"
+                alt="Regulars window with active and removed tabs"
+                width="1200"
+                height="800"
+                loading="lazy"
+                class="aspect-3/2 w-full rounded-lg border border-slate-800 object-cover object-top transition-colors hover:border-slate-600"
+              />
+            </a>
+            <figcaption class="text-sm text-slate-400">
+              <span class="font-medium text-slate-200">Regulars.</span>
+              Add or remove viewers who may post links.
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col gap-3">
+            <a
+              href="../images/dashboard/command-editor.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="../images/dashboard/command-editor.png"
+                alt="New command editor"
+                width="1200"
+                height="800"
+                loading="lazy"
+                class="aspect-3/2 w-full rounded-lg border border-slate-800 object-cover object-top transition-colors hover:border-slate-600"
+              />
+            </a>
+            <figcaption class="text-sm text-slate-400">
+              <span class="font-medium text-slate-200">Commands.</span>
+              Add and edit commands without touching chat.
+            </figcaption>
+          </figure>
+
+          <div
+            class="flex items-center gap-6 rounded-xl border border-slate-800 bg-slate-900/50 p-6"
+          >
+            <img
+              src="../images/dashboard/dashboard-mobile.png"
+              alt="The dashboard on a phone"
+              width="520"
+              height="1100"
+              loading="lazy"
+              class="w-24 shrink-0 rounded-2xl border-2 border-slate-700"
+            />
+            <div>
+              <h3 class="text-lg font-semibold text-slate-200">
+                On your phone too
+              </h3>
+              <p class="mt-1 text-sm text-slate-400">
+                The same dashboard on a phone or a Pi touchscreen.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p
+        class="border-t border-slate-800 px-6 py-8 text-center text-sm text-slate-500"
+      >
+        &copy; <span id="year">2026</span> SaltyDev531. All rights reserved.
+      </p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
