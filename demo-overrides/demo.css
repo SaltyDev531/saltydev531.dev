@@ -1,0 +1,10 @@
+a[href^="chatbot-vod:"] { display: none; }
+#user-button { display: none !important; }
+.demo-banner {
+  background: #134e4a;
+  color: #99f6e4;
+  text-align: center;
+  font: 14px system-ui;
+  padding: 8px;
+}
+.demo-banner a { color: #fff; text-decoration: underline; }
