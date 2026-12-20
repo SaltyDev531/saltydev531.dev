@@ -46,8 +46,8 @@ const groups = [
     title: "Building a chat bot",
     game: "Software and Game Development",
     startedAt: ago(2 * H),
-    vodUrl: "https://www.twitch.tv/videos/123456789",
-    vodId: "123456789",
+    vodUrl: null,
+    vodId: null,
     bookmarks: [
       {
         id: "b1",
@@ -121,7 +121,27 @@ const modActions = [
     succeeded: false,
     occurredAt: ago(90 * 60e3),
   },
+  {
+    type: "word_timeout",
+    viewerName: "troll42",
+    messageText: "[removed word filter match]",
+    detail: "",
+    timeoutSeconds: 300,
+    succeeded: true,
+    occurredAt: ago(15 * 60e3),
+  },
+  {
+    type: "word_ban",
+    viewerName: "spammer99",
+    messageText: "[removed word filter match]",
+    detail: "",
+    timeoutSeconds: 0,
+    succeeded: true,
+    occurredAt: ago(5 * 60e3),
+  },
 ];
+
+const n = (t) => modActions.filter((a) => a.type === t && a.succeeded).length;
 
 const summary = () => ({
   bootId: "demo",
@@ -137,8 +157,17 @@ const summary = () => ({
       { name: "uptime", uses: 18, twitch: 12, youtube: 6 },
     ],
   },
-  links: { removed: 9, failed: 1, pending: 0 },
-  wordActions: { deleted: 4, timeouts: 3, bans: 1, failed: 0 },
+  links: {
+    removed: n("link_delete") + n("link_timeout"),
+    failed: modActions.filter((a) => !a.succeeded).length,
+    pending: 0,
+  },
+  wordActions: {
+    deleted: n("word_delete"),
+    timeouts: n("word_timeout"),
+    bans: n("word_ban"),
+    failed: 0,
+  },
   regulars: { active: regulars.active.length, addedThisWeek: 2 },
   commands: {
     total: commands.length,
@@ -194,7 +223,6 @@ window.fetch = async (input, init = {}) => {
       return ok("Saved");
     }
 
-    case "/api/mod-actions:":
     case "/api/mod-actions":
       return json({
         streamStartedAt: ago(2 * H),
