@@ -8,3 +8,5 @@ a[href^="chatbot-vod:"] { display: none; }
   padding: 8px;
 }
 .demo-banner a { color: #fff; text-decoration: underline; }
+/* The banner makes the page taller than the screen, so allow scrolling. */
+body { overflow: auto; }
