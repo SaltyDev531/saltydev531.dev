@@ -146,6 +146,7 @@ const n = (t) => modActions.filter((a) => a.type === t && a.succeeded).length;
 const summary = () => ({
   bootId: "demo",
   user: "demo",
+  via: "key",
   warnings: [],
   stream: { status: "live", source: "twitch", startedAt: ago(2 * H) },
   youtube: { status: "live", quotaUsed: 1200, quotaBudget: 10000 },
