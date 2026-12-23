@@ -143,10 +143,43 @@ const modActions = [
 
 const n = (t) => modActions.filter((a) => a.type === t && a.succeeded).length;
 
+// Sample data for the owner tabs. Nothing is ever sent to Discord.
+// Streams are placed on the coming days at 5:30 PM, so the demo never looks out of date.
+const inDays = (days) => {
+  const d = new Date(now);
+  d.setDate(d.getDate() + days);
+  d.setHours(17, 30, 0, 0);
+  return Math.floor(d.getTime() / 1000);
+};
+let savedSchedule = {
+  streams: [
+    { at: inDays(1), title: "Building a chat bot" },
+    { at: inDays(3), title: "Dashboard work" },
+    { at: inDays(5), title: "" },
+  ],
+  notes:
+    "Finishing the schedule editor this week\nNew video is planned for Monday",
+  ping: true,
+};
+let schedulePosted = true;
+
+const settingsDefaults = {
+  welcomeEnabled: true,
+  welcomeText: "Hey @{user}, welcome to the stream. Thanks for joining.",
+  linkWarningText:
+    "@{user}, your message was removed. Please ask a moderator for permission before posting links.",
+  autoCommands: ["discord", "socials"],
+  autoMinLines: 5,
+  autoWindowSeconds: 600,
+  autoCooldownSeconds: 1200,
+};
+let settings = { ...settingsDefaults };
+
 const summary = () => ({
   bootId: "demo",
   user: "demo",
   via: "key",
+  role: "owner", // Shows the Discord, Schedule, and Settings tabs.
   warnings: [],
   stream: { status: "live", source: "twitch", startedAt: ago(2 * H) },
   youtube: { status: "live", quotaUsed: 1200, quotaBudget: 10000 },
@@ -192,6 +225,7 @@ window.fetch = async (input, init = {}) => {
   if (at === -1) return realFetch(input, init);
   const path = raw.slice(at).split("?")[0];
   const body = init.body ? JSON.parse(init.body) : {};
+  const isPost = init.method === "POST";
 
   switch (path) {
     case "/api/me":
@@ -274,6 +308,35 @@ window.fetch = async (input, init = {}) => {
         total: shown.reduce((n, g) => n + g.bookmarks.length, 0),
         groups: shown,
       });
+    }
+
+    case "/api/discord":
+      if (isPost) return ok("Nothing was sent to Discord");
+      return json({
+        ready: true,
+        hasRole: true,
+        message: "Posting to #announcements in Sample Server",
+      });
+
+    case "/api/schedule": {
+      if (isPost) {
+        savedSchedule = body;
+        if (body.post === false) return ok("Saved");
+        schedulePosted = true;
+        return ok("Nothing was sent to Discord");
+      }
+      return json({
+        ready: true,
+        hasRole: true,
+        posted: schedulePosted,
+        schedule: savedSchedule,
+      });
+    }
+
+    case "/api/settings": {
+      if (!isPost) return json({ settings });
+      settings = body.reset ? { ...settingsDefaults } : body.settings;
+      return json({ message: "Saved (demo only, resets on reload)", settings });
     }
 
     default:
